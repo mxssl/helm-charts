@@ -1,13 +1,19 @@
 replicaCount: 1
 
-# Selectel token
-# Docs: https://my.selectel.ru/profile/apikeys
+# Selectel API token. Docs: https://my.selectel.ru/profile/apikeys
+# Ignored when existingSecret is set.
 token: ""
+
+# Use an existing Secret instead of creating one from `token`.
+existingSecret:
+  name: ""
+  key: token
 
 image:
   repository: mxssl/selectel-billing-exporter
   pullPolicy: IfNotPresent
-  tag: "1.1.5"
+  # Defaults to the chart appVersion.
+  tag: ""
 
 imagePullSecrets: []
 nameOverride: ""
@@ -20,9 +26,21 @@ serviceAccount:
 
 podAnnotations: {}
 
-podSecurityContext: {}
+# Port the exporter listens on inside the container (passed as LISTEN_ADDR).
+containerPort: 8080
 
-securityContext: {}
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
 
 service:
   type: ClusterIP
@@ -31,17 +49,18 @@ service:
 metrics:
   enabled: true
   serviceMonitor:
+    namespace: ""
     additionalLabels: {}
     interval: 60s
-    scrapeTimeout: {}
+    scrapeTimeout: ""
 
 resources:
   limits:
-    cpu: 500m
-    memory: 256Mi
-  requests:
     cpu: 100m
-    memory: 128Mi
+    memory: 64Mi
+  requests:
+    cpu: 10m
+    memory: 32Mi
 
 nodeSelector: {}
 
