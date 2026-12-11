@@ -1,1 +1,4 @@
 selectel-billing-exporter has been installed!
+
+Metrics are available inside the cluster at:
+  http://{{ include "selectel-billing-exporter.fullname" . }}.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}/metrics

@@ -4,11 +4,12 @@ metadata:
   name: {{ include "selectel-billing-exporter.fullname" . }}
   labels:
     {{- include "selectel-billing-exporter.labels" . | nindent 4 }}
+    app.kubernetes.io/component: metrics
 spec:
   type: {{ .Values.service.type }}
   ports:
-    - port: 80
-      targetPort: http
+    - port: {{ .Values.service.port }}
+      targetPort: metrics
       protocol: TCP
       name: metrics
   selector:

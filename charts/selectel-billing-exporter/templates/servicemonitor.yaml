@@ -14,6 +14,7 @@ metadata:
 spec:
   selector:
     matchLabels:
+      {{- include "selectel-billing-exporter.selectorLabels" . | nindent 6 }}
       app.kubernetes.io/component: metrics
   endpoints:
     - port: metrics
